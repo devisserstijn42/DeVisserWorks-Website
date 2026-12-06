@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | De Visser Works</title>
+<meta name="description" content="Neem contact op met De Visser Works voor horeca, evenementen of marketing in Zeeland.">
+<link rel="canonical" href="https://devisserworks.nl/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">De Visser Works</a>
+    <button class="toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#over-mij">Over mij</a></li>
+      <li><a href="index.html#diensten">Diensten</a></li>
+      <li><a href="ervaring.html">Ervaring</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a class="cta" href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="band">
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p class="lead">Vertel wat u zoekt. Ik reageer binnen 24 uur.</p>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap contact-grid">
+    <form id="form" novalidate>
+      <div class="row2">
+        <label>Naam<input id="naam" name="naam" autocomplete="name" required></label>
+        <label>Bedrijf<input id="bedrijf" name="bedrijf" autocomplete="organization"></label>
+      </div>
+      <div class="row2">
+        <label>E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label>Telefoon<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="row2">
+        <label>Soort werk<select id="soort" name="soort"><option>Horeca op een evenement</option><option>Bar of bediening</option><option>Teamleiding</option><option>Marketing of social media</option><option>Anders</option></select></label>
+        <label>Datum<input id="datum" name="datum" type="date"></label>
+      </div>
+      <label>Bericht<textarea id="bericht" name="bericht" required placeholder="Locatie, tijden en wat u nodig heeft"></textarea></label>
+      <button class="btn" type="submit">Verstuur bericht</button>
+      <p class="note">Uw gegevens gebruik ik alleen om op uw aanvraag te reageren. Ik deel ze met niemand.</p>
+      <div class="status" id="status" role="status"></div>
+    </form>
+    <div>
+      <h2>Gegevens</h2>
+      <dl>
+        <dt>E-mail</dt><dd><a href="mailto:info@devisserworks.nl">info@devisserworks.nl</a></dd>
+        <dt>Adres</dt><dd>Kanaalweg 2-E<br>4337 PA Middelburg</dd>
+        <dt>Werkgebied</dt><dd>Middelburg, Vlissingen, Walcheren en de rest van Zeeland</dd>
+        <dt>KVK</dt><dd>42229301</dd>
+        <dt>Btw-id</dt><dd>NL005601936B48</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>De Visser Works, eenmanszaak van Stijn de Visser<br>Kanaalweg 2-E, 4337 PA Middelburg</span>
+    <span>KVK 42229301<br>Btw-id NL005601936B48</span>
+    <span><a href="mailto:info@devisserworks.nl">info@devisserworks.nl</a></span>
+  </div>
+</footer>
+<script src="menu.js"></script>
+<script>
+{const f=document.getElementById('form'),s=document.getElementById('status');
+f.addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+if(!v('naam')||!v('email')||!v('bericht')){s.textContent='Vul uw naam, e-mail en bericht in.';s.classList.add('show');return}
+const body=['Naam: '+v('naam'),'Bedrijf: '+v('bedrijf'),'E-mail: '+v('email'),'Telefoon: '+v('tel'),'Soort werk: '+v('soort'),'Datum: '+v('datum'),'',v('bericht')].join('\n');
+location.href='mailto:info@devisserworks.nl?subject='+encodeURIComponent('Aanvraag via website: '+v('soort'))+'&body='+encodeURIComponent(body);
+s.textContent='Uw mailprogramma opent met het bericht klaar. Druk daar op verzenden. Opent er niets? Mail dan naar info@devisserworks.nl.';s.classList.add('show')})}
+</script>
+</body>
+</html>
