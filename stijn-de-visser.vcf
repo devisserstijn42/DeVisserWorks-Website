@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:de Visser;Stijn;;;
+FN:Stijn de Visser
+ORG:De Visser Works
+TITLE:Freelance horecamedewerker
+EMAIL;TYPE=WORK:info@devisserworks.nl
+URL:https://devisserworks.nl/
+ADR;TYPE=WORK:;;Kanaalweg 2-E;Middelburg;Zeeland;4337 PA;Nederland
+NOTE:Bediening, bar, catering en teamleiding op evenementen in Zeeland.
+END:VCARD

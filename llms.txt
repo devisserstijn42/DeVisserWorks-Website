@@ -13,4 +13,5 @@
 
 - [Home](https://devisserworks.nl/): diensten, over mij, veelgestelde vragen, reviews
 - [Ervaring](https://devisserworks.nl/ervaring.html): werkervaring, opleiding, certificaten
+- [Evenementen](https://devisserworks.nl/evenementen.html): horecapersoneel voor bedrijfsfeesten, bruiloften en festivals in Zeeland, werkwijze en checklist
 - [Contact](https://devisserworks.nl/contact.html): aanvraagformulier en bedrijfsgegevens
