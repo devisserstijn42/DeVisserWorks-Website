@@ -42,12 +42,12 @@ h3{font-size:1.2rem}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(40px,6vw,80px) 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
 .portrait{aspect-ratio:4/5;width:100%;object-fit:cover;object-position:center top;border-radius:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.portrait{max-width:380px}}
 
 /* blokken */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
 .card p{margin:0;color:var(--muted)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
