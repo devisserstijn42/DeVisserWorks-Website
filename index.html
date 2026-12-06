@@ -75,6 +75,20 @@
         <figcaption><b>Sla-gerei B.V.</b><br>Bedrijfsfeest Middelburg, 21 november 2026</figcaption>
       </figure>
     </div>
+    <p class="note" style="margin-top:18px">Ik plaats alleen reviews van opdrachtgevers voor wie ik echt heb gewerkt. Ik controleer dat bij elke review voordat die online komt.</p>
+    <details class="card" style="margin-top:28px;max-width:620px">
+      <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Zelf een review schrijven</summary>
+      <form id="rform" novalidate style="margin-top:16px">
+        <div class="row2">
+          <label>Naam of bedrijf<input id="r_naam" autocomplete="organization" required></label>
+          <label>Opdracht<input id="r_opdr" placeholder="Bijvoorbeeld bedrijfsfeest Middelburg"></label>
+        </div>
+        <label>Beoordeling<select id="r_score"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+        <label>Review<textarea id="r_tekst" required></textarea></label>
+        <button class="btn" type="submit">Verstuur review</button>
+        <div class="status" id="rstatus" role="status"></div>
+      </form>
+    </details>
   </div>
 </section>
 
@@ -94,6 +108,14 @@
   </div>
 </footer>
 <script src="menu.js"></script>
-
+<script>
+{const f=document.getElementById('rform'),s=document.getElementById('rstatus');
+f.addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+if(!v('r_naam')||!v('r_tekst')){s.textContent='Vul uw naam en review in.';s.classList.add('show');return}
+const body=['Naam of bedrijf: '+v('r_naam'),'Opdracht: '+v('r_opdr'),'Beoordeling: '+v('r_score')+'/5','',v('r_tekst')].join('\n');
+location.href='mailto:info@devisserworks.nl?subject='+encodeURIComponent('Nieuwe review via website')+'&body='+encodeURIComponent(body);
+s.textContent='Uw mailprogramma opent met de review klaar. Druk daar op verzenden. Na controle verschijnt de review op de site.';s.classList.add('show')})}
+</script>
 </body>
 </html>
