@@ -122,3 +122,5 @@ ul.list b{color:var(--ink)}
   footer{padding-bottom:96px}
 }
 footer a{display:inline-block;padding:6px 0;min-height:32px}
+.logo{display:flex;align-items:center}
+.logo img{height:50px;width:auto;display:block}
