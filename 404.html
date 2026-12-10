@@ -57,6 +57,19 @@
 <a class="sticky-cta" href="/contact.html">Vraag beschikbaarheid aan</a>
 <script>window.W3F_KEY="3308115b-a3cd-4f3e-830a-edf432003486";</script>
 <script src="/menu.js"></script>
-
+<script>
+{const KEY=window.W3F_KEY,f=document.getElementById('form'),s=document.getElementById('status'),b=f.querySelector('button[type=submit]');
+const v=id=>document.getElementById(id).value.trim();
+const say=t=>{s.textContent=t;s.classList.add('show')};
+f.addEventListener('submit',async e=>{e.preventDefault();
+if(!v('naam')||!v('email')||!v('bericht')){say('Vul uw naam, e-mail en bericht in.');return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){say('Controleer uw e-mailadres.');return}
+const fd=new FormData(f);fd.append('access_key',KEY);fd.append('subject','Nieuwe aanvraag via devisserworks.nl: '+v('soort'));fd.append('from_name','Website De Visser Works');fd.append('replyto',v('email'));
+b.disabled=true;b.textContent='Bezig met versturen...';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});const j=await r.json();
+if(j.success){f.reset();say('Bedankt! Uw aanvraag is verstuurd. Ik reageer binnen 24 uur.')}else{throw new Error(j.message)}}
+catch(err){say('Versturen lukte niet. Mail uw aanvraag dan naar info@devisserworks.nl.')}
+finally{b.disabled=false;b.textContent='Verstuur aanvraag'}})}
+</script>
 </body>
 </html>
