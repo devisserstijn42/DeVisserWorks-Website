@@ -125,3 +125,5 @@ footer a{display:inline-block;padding:6px 0;min-height:32px}
 .logo{display:flex;align-items:center}
 .logo img{height:50px;width:auto;display:block}
 .split img.tall{aspect-ratio:4/5;max-width:420px;justify-self:center;object-position:center top}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button[disabled]{opacity:.6;cursor:wait}
